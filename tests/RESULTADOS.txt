@@ -1,0 +1,93 @@
+ReplayX · resultados de las pruebas (2026-12-19)
+Kotlin 2.0.20 · openjdk version "21.0.13.1" 2026-11-17
+
+
+=== RingBuffer / ClipWindow / scan ===
+PASS sin keyframe no se escribe nada
+PASS segmentos acotados (ventana 30 s)   [segmentos=7]
+PASS ficheros en disco == segmentos vivos
+PASS clip empieza en keyframe con t=0
+PASS clip cubre la ventana COMPLETA (>=30 s, <=31 s) gracias al pre-roll   [dur=30.975]
+PASS tiempos monótonos (audio y vídeo)
+PASS 1er audio dentro de 25 ms del inicio del vídeo (sync A/V en el búfer)   [firstAudio=12.255 ms]
+PASS hay audio y vídeo   [audio=1452 video=1240]
+PASS formatos presentes
+PASS scan: nº de audio coincide con el leído   [scan=1452 leído=1452]
+PASS segmentos del snapshot siguen en disco mientras se graba
+PASS snapshot sigue siendo legible tras evicción
+PASS tras release se borran los evictados   [quedan=0]
+PASS clips consecutivos sin parar
+PASS tras rotar, el clip usa solo la última época   [dur=13.975]
+PASS clear borra todo y add() posterior NO recrea segmentos
+PASS pantalla estática (latido 1 fps): clip >= 30 s y empieza en keyframe   [dur=30.0]
+
+=== Ventana REAL de 5 min, 40 fps, guardados concurrentes ===
+PASS clip final cubre 5 min completos (>=300 s y <=301 s)   [dur=300.975 s]
+PASS empieza en keyframe, tiempos monótonos
+PASS disco acotado ≈ ventana + 1 segmento   [máx=76 MB, tope=79 MB]
+PASS guardados concurrentes sin errores y legibles   [guardados=177 errores=[]]
+PASS no quedan ficheros retenidos de más   [ficheros=61 segs=61]
+     (duración del test: 7 s)
+
+=== FrameLimiter (límite real de FPS) ===
+PASS fuente 24 Hz → límite 40: efectivo 24.0 fps (esperado ≈24)
+PASS fuente 30 Hz → límite 40: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 45 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 50 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 60 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 72 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 90 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 120 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 144 Hz → límite 40: efectivo 40.0 fps (esperado ≈40)
+PASS fuente 24 Hz → límite 30: efectivo 24.0 fps (esperado ≈24)
+PASS fuente 30 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 45 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 50 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 60 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 72 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 90 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 120 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 144 Hz → límite 30: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 24 Hz → límite 60: efectivo 24.0 fps (esperado ≈24)
+PASS fuente 30 Hz → límite 60: efectivo 30.0 fps (esperado ≈30)
+PASS fuente 45 Hz → límite 60: efectivo 45.0 fps (esperado ≈45)
+PASS fuente 50 Hz → límite 60: efectivo 50.0 fps (esperado ≈50)
+PASS fuente 60 Hz → límite 60: efectivo 60.0 fps (esperado ≈60)
+PASS fuente 72 Hz → límite 60: efectivo 60.0 fps (esperado ≈60)
+PASS fuente 90 Hz → límite 60: efectivo 60.0 fps (esperado ≈60)
+PASS fuente 120 Hz → límite 60: efectivo 60.0 fps (esperado ≈60)
+PASS fuente 144 Hz → límite 60: efectivo 60.0 fps (esperado ≈60)
+PASS fuente 30 Hz con límite 40: pasan TODOS los fotogramas (sin duplicar)   [n=300]
+PASS pausa de 3 s y reanudación: ≈40 fps en tramos activos (400 ±16)   [aceptados=400]
+PASS sin ráfagas: separación mínima ≥ 8 ms a 120 Hz→40   [min=24.4 ms]
+
+=== VolumeCombo ===
+PASS toque breve: se consume y el volumen sube UNA vez, sin combo
+PASS mantener pulsado: 1 cambio al vencer la ventana + 1 por repetición   [vols=3]
+PASS ambas teclas en <150 ms: 1 combo, 0 cambios de volumen, todo consumido
+PASS combo también con − primero y + después
+PASS teclas separadas >150 ms NO son combo: dos cambios individuales   [vols=[24, 25]]
+PASS tras el combo, volver a pulsar con la otra tecla aún pulsada no cambia el volumen ni dispara 2.º combo
+PASS repetición/soltar de una tecla que no registramos NO se consume (no rompe el sistema)
+PASS reset() (grabación detenida/servicio desconectado) cancela la tecla en espera
+PASS dos combos separados → dos disparos
+
+=== TriggerCombo (teclas de mando) ===
+PASS L1+R1 en <300 ms dispara
+PASS separadas >300 ms no dispara
+PASS repeticiones y teclas ajenas se ignoran
+
+=== QuickTile: modelo y acciones ===
+PASS detenido → inactivo y toque = START
+PASS grabando → activo y toque = STOP
+PASS iniciando → 'Iniciando…' y toques IGNORADOS (sin doble diálogo)
+PASS si el arranque nunca llega (20 s), vuelve a permitir START
+PASS grabando tiene prioridad sobre 'iniciando'
+
+=== StopCoordinator (parada con guardados en curso) ===
+PASS sin guardados: requestStop cierra al instante, una vez
+PASS con 2 guardados en curso: espera a que terminen ambos
+PASS tras pedir parar, no se aceptan guardados nuevos
+PASS concurrencia (8 hilos): el cierre ocurre exactamente una vez   [cierres=1 guardados=3354]
+
+RESULTADO: 73 superadas, 0 fallidas

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ReplayX</string>
+    <string name="a11y_desc">Solo detecta combinaciones de teclas físicas (volumen + / - o gatillos) para guardar un clip. No lee ni almacena el contenido de la pantalla.</string>
+</resources>
