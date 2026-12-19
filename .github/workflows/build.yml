@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Ejecutar pruebas (el script exige Kotlin 2.0.20 y falla si algo falla)
-        run: tests/run_tests.sh
+        run: bash tests/run_tests.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
